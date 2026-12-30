@@ -204,6 +204,125 @@
       "manual_status": null,
       "manual_note": null,
       "needs_retest": false
+    },
+    {
+      "id": "AND-207-MN-05",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Điểm nhận thêm khi chưa dùng điểm",
+      "steps": [
+        "Mở app",
+        "Xem dòng Điểm nhận thêm"
+      ],
+      "expected": "120 điểm (hạng SILVER)",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-207-MN-06",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Điểm nhận thêm khi dùng điểm",
+      "steps": [
+        "Bấm Dùng điểm"
+      ],
+      "expected": "60 điểm, tính trên số tiền còn phải trả",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-207-MN-07",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Bấm nút dùng điểm liên tục",
+      "steps": [
+        "Bấm Dùng điểm / Bỏ dùng điểm 10 lần thật nhanh"
+      ],
+      "expected": "Số tiền luôn khớp chữ trên nút, app không crash",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-207-MN-08",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Đưa app xuống nền rồi mở lại",
+      "steps": [
+        "Bấm Dùng điểm",
+        "Về màn hình chính, mở lại app"
+      ],
+      "expected": "Vẫn đang dùng điểm",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-207-MN-09",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Đóng hẳn app rồi mở lại",
+      "steps": [
+        "Bấm Dùng điểm",
+        "Vuốt tắt app trong danh sách gần đây",
+        "Mở lại"
+      ],
+      "expected": "Về mặc định, chưa dùng điểm",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-207-MN-10",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Cỡ chữ lớn nhất",
+      "steps": [
+        "Đặt cỡ chữ hệ thống lớn nhất",
+        "Mở app, cuộn hết màn hình"
+      ],
+      "expected": "Chữ không bị cắt, bấm được nút",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-207-MN-11",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Màn hình ngang",
+      "steps": [
+        "Xoay ngang",
+        "Cuộn hết màn hình"
+      ],
+      "expected": "Xem được dòng cuối cùng",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-207-MN-12",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Dark mode",
+      "steps": [
+        "Bật dark mode",
+        "Mở app"
+      ],
+      "expected": "Chữ và nút đọc rõ",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
     }
   ]
 }
