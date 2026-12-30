@@ -12,11 +12,13 @@
       "steps": [
         "Chạy unit test"
       ],
-      "expected": "150k x2 + 200k = 500000",
+      "expected": "500.000",
       "auto_ref": "com.demo.voucher.CheckoutTest.subtotal_multipliesByQuantity",
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "check": "Tạm tính = tổng (đơn giá × số lượng) của các dòng",
+      "input": "Áo 150.000 × 2, quần 200.000 × 1"
     },
     {
       "id": "AND-206-UT-02",
@@ -26,11 +28,13 @@
       "steps": [
         "Chạy unit test"
       ],
-      "expected": "100000",
+      "expected": "100.000",
       "auto_ref": "com.demo.voucher.CheckoutTest.subtotal_ignoresNonPositiveLines",
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "check": "Dòng có số lượng 0 hoặc giá âm không được cộng",
+      "input": "100.000 × 1; 50.000 × 0; -1 × 3"
     },
     {
       "id": "AND-206-UT-03",
@@ -40,11 +44,13 @@
       "steps": [
         "Chạy unit test"
       ],
-      "expected": "sale10 tìm được voucher",
+      "expected": "Tìm thấy voucher SALE10",
       "auto_ref": "com.demo.voucher.CheckoutTest.find_isCaseInsensitive",
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "check": "Gõ mã chữ thường vẫn nhận",
+      "input": "Mã \"sale10\""
     },
     {
       "id": "AND-206-UT-04",
@@ -58,7 +64,9 @@
       "auto_ref": "com.demo.voucher.CheckoutTest.find_unknownCodeReturnsNull",
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "check": "Mã lạ không được nhận",
+      "input": "Mã \"NOPE\""
     },
     {
       "id": "AND-206-UT-05",
@@ -68,11 +76,13 @@
       "steps": [
         "Chạy unit test"
       ],
-      "expected": "Giảm 40000",
+      "expected": "Giảm 40.000",
       "auto_ref": "com.demo.voucher.CheckoutTest.discount_appliesAtMinimumOrder",
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "check": "Đơn đúng bằng mức tối thiểu vẫn được giảm",
+      "input": "Đơn 200.000, mã SALE20"
     },
     {
       "id": "AND-206-UT-06",
@@ -82,11 +92,13 @@
       "steps": [
         "Chạy unit test"
       ],
-      "expected": "Giảm 50000",
+      "expected": "Giảm 50.000",
       "auto_ref": "com.demo.voucher.CheckoutTest.discount_isCapped",
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "check": "Mức giảm của SALE20 không vượt trần",
+      "input": "Đơn 1.000.000, mã SALE20"
     },
     {
       "id": "AND-206-UT-07",
@@ -96,11 +108,13 @@
       "steps": [
         "Chạy unit test"
       ],
-      "expected": "Phí 0",
+      "expected": "Phí giao 0",
       "auto_ref": "com.demo.voucher.CheckoutTest.shipping_isFreeAtThreshold",
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "check": "Đơn đúng 500.000 được miễn phí giao",
+      "input": "Tạm tính 500.000"
     },
     {
       "id": "AND-206-UT-08",
@@ -110,11 +124,13 @@
       "steps": [
         "Chạy unit test"
       ],
-      "expected": "Phí 30000",
+      "expected": "Phí giao 30.000",
       "auto_ref": "com.demo.voucher.CheckoutTest.shipping_isChargedBelowThreshold",
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "check": "Đơn dưới 500.000 phải trả phí giao",
+      "input": "Tạm tính 499.000"
     },
     {
       "id": "AND-206-UT-09",
@@ -124,11 +140,13 @@
       "steps": [
         "Chạy unit test"
       ],
-      "expected": "Phí 0, tổng 490000",
+      "expected": "Phí giao 0, tổng 490.000",
       "auto_ref": "com.demo.voucher.CheckoutTest.checkout_freeShippingUsesSubtotalBeforeDiscount",
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "check": "Miễn phí giao xét theo tiền trước khi giảm",
+      "input": "Đơn 510.000, mã SALE10"
     },
     {
       "id": "AND-206-SM-01",
@@ -142,7 +160,9 @@
       "auto_ref": "build",
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "check": "App biên dịch và đóng gói được",
+      "input": "./gradlew assembleDebug"
     },
     {
       "id": "AND-206-MN-01",
@@ -203,5 +223,6 @@
       "manual_note": null,
       "needs_retest": false
     }
-  ]
+  ],
+  "task_title": "Thanh toán giỏ hàng và mã giảm giá"
 }
