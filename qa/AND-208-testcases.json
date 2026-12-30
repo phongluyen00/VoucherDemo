@@ -19,7 +19,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Họ tên tiếng Việt hợp lệ",
-      "input": "Nguyễn Văn An"
+      "input": "Nguyễn Văn An",
+      "screen": "Thông tin giao hàng",
+      "feature": "Họ tên"
     },
     {
       "id": "AND-208-UT-02",
@@ -35,7 +37,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Tên toàn khoảng trắng bị từ chối",
-      "input": "4 dấu cách"
+      "input": "4 dấu cách",
+      "screen": "Thông tin giao hàng",
+      "feature": "Họ tên"
     },
     {
       "id": "AND-208-UT-03",
@@ -51,7 +55,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Số 10 chữ số hợp lệ",
-      "input": "0912345678"
+      "input": "0912345678",
+      "screen": "Thông tin giao hàng",
+      "feature": "Số điện thoại"
     },
     {
       "id": "AND-208-UT-04",
@@ -67,7 +73,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Chấp nhận dạng +84",
-      "input": "+84912345678"
+      "input": "+84912345678",
+      "screen": "Thông tin giao hàng",
+      "feature": "Số điện thoại"
     },
     {
       "id": "AND-208-UT-05",
@@ -83,7 +91,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Số quá ngắn",
-      "input": "09123"
+      "input": "09123",
+      "screen": "Thông tin giao hàng",
+      "feature": "Số điện thoại"
     },
     {
       "id": "AND-208-UT-06",
@@ -99,7 +109,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Địa chỉ dưới 10 ký tự",
-      "input": "Hà Nội"
+      "input": "Hà Nội",
+      "screen": "Thông tin giao hàng",
+      "feature": "Địa chỉ"
     },
     {
       "id": "AND-208-UT-07",
@@ -115,7 +127,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Ghi chú đúng 200 ký tự",
-      "input": "200 ký tự"
+      "input": "200 ký tự",
+      "screen": "Thông tin giao hàng",
+      "feature": "Ghi chú"
     },
     {
       "id": "AND-208-UT-08",
@@ -131,7 +145,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Ghi chú 201 ký tự",
-      "input": "201 ký tự"
+      "input": "201 ký tự",
+      "screen": "Thông tin giao hàng",
+      "feature": "Ghi chú"
     },
     {
       "id": "AND-208-UT-09",
@@ -147,7 +163,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Form đúng không báo lỗi",
-      "input": "An, 0912345678, địa chỉ đủ dài"
+      "input": "An, 0912345678, địa chỉ đủ dài",
+      "screen": "Thông tin giao hàng",
+      "feature": "Gửi đơn và báo lỗi"
     },
     {
       "id": "AND-208-SM-01",
@@ -175,7 +193,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Thông tin giao hàng",
+      "feature": "Gửi đơn và báo lỗi"
     },
     {
       "id": "AND-208-MN-02",
@@ -190,7 +210,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Thông tin giao hàng",
+      "feature": "Gửi đơn và báo lỗi"
     },
     {
       "id": "AND-208-MN-03",
@@ -205,7 +227,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Thông tin giao hàng",
+      "feature": "Gửi đơn và báo lỗi"
     },
     {
       "id": "AND-208-MN-04",
@@ -220,7 +244,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Thông tin giao hàng",
+      "feature": "Bàn phím và hiển thị"
     },
     {
       "id": "AND-208-MN-05",
@@ -235,7 +261,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Thông tin giao hàng",
+      "feature": "Số điện thoại"
     },
     {
       "id": "AND-208-MN-06",
@@ -250,7 +278,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Thông tin giao hàng",
+      "feature": "Họ tên"
     },
     {
       "id": "AND-208-MN-07",
@@ -265,7 +295,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Thông tin giao hàng",
+      "feature": "Số điện thoại"
     },
     {
       "id": "AND-208-MN-08",
@@ -280,7 +312,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Thông tin giao hàng",
+      "feature": "Gửi đơn và báo lỗi"
     },
     {
       "id": "AND-208-MN-09",
@@ -295,7 +329,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Thông tin giao hàng",
+      "feature": "Ghi chú"
     },
     {
       "id": "AND-208-MN-10",
@@ -310,7 +346,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Thông tin giao hàng",
+      "feature": "Ghi chú"
     },
     {
       "id": "AND-208-MN-11",
@@ -325,7 +363,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Thông tin giao hàng",
+      "feature": "Bàn phím và hiển thị"
     },
     {
       "id": "AND-208-MN-12",
@@ -340,7 +380,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Thông tin giao hàng",
+      "feature": "Họ tên"
     },
     {
       "id": "AND-208-MN-13",
@@ -355,7 +397,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Thông tin giao hàng",
+      "feature": "Bàn phím và hiển thị"
     }
   ],
   "release_note": {
