@@ -203,6 +203,122 @@
       "manual_status": null,
       "manual_note": null,
       "needs_retest": false
+    },
+    {
+      "id": "AND-209-MN-05",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Tổng đã chi ban đầu",
+      "steps": [
+        "Mở app"
+      ],
+      "expected": "560000 VNĐ",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-209-MN-06",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Lọc đơn đang chờ",
+      "steps": [
+        "Bấm Chờ"
+      ],
+      "expected": "Chỉ hiện đơn #3",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-209-MN-07",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Quay lại xem tất cả",
+      "steps": [
+        "Bấm Chờ",
+        "Bấm Tất cả"
+      ],
+      "expected": "Hiện đủ 3 đơn",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-209-MN-08",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Huỷ đơn đã xác nhận",
+      "steps": [
+        "Bấm Huỷ đơn #2"
+      ],
+      "expected": "Đơn #2 thành CANCELLED, tổng chi 240000",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-209-MN-09",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Huỷ hết đơn huỷ được",
+      "steps": [
+        "Huỷ đơn #2 và #3"
+      ],
+      "expected": "Tổng chi 150000, không còn nút huỷ",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-209-MN-10",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Lọc Đã huỷ khi chưa huỷ đơn nào",
+      "steps": [
+        "Mở app",
+        "Bấm Đã huỷ"
+      ],
+      "expected": "Danh sách trống, app không crash",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-209-MN-11",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Huỷ đơn khi đang lọc Chờ",
+      "steps": [
+        "Bấm Chờ",
+        "Bấm Huỷ đơn #3"
+      ],
+      "expected": "Đơn #3 biến khỏi danh sách đang lọc",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-209-MN-12",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Xoay màn hình sau khi huỷ",
+      "steps": [
+        "Bấm Huỷ đơn #3",
+        "Xoay màn hình"
+      ],
+      "expected": "Đơn #3 vẫn là CANCELLED",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
     }
   ]
 }
