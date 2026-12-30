@@ -365,5 +365,46 @@
       "fix": "var cancelled by rememberSaveable { mutableStateOf(intArrayOf()) }\n    var status by rememberSaveable { mutableStateOf<OrderStatus?>(null) }\n    val orders = cancelled.fold(SAMPLE_ORDERS) { list, id -> OrderHistory.cancel(list, id) }\n// và trong onClick của nút huỷ:\n    cancelled += order.id",
       "test": null
     }
-  ]
+  ],
+  "requirement": {
+    "title": "[Jira giả lập] AND-209: Lịch sử đơn hàng",
+    "criteria": [
+      {
+        "id": "AC1",
+        "text": "Đơn mới nhất đứng đầu",
+        "status": "Lỗi code",
+        "note": "OrderHistory.visible sắp xếp tăng dần"
+      },
+      {
+        "id": "AC2",
+        "text": "Lọc được theo tất cả trạng thái",
+        "status": "Thiếu",
+        "note": "Không có bộ lọc CONFIRMED và DELIVERED"
+      },
+      {
+        "id": "AC3",
+        "text": "Chỉ huỷ được đơn PENDING hoặc CONFIRMED",
+        "status": "Đạt",
+        "note": ""
+      },
+      {
+        "id": "AC4",
+        "text": "Phải hỏi xác nhận trước khi huỷ",
+        "status": "Thiếu",
+        "note": "Bấm là huỷ ngay"
+      },
+      {
+        "id": "AC5",
+        "text": "Tổng đã chi không tính đơn đã huỷ",
+        "status": "Lỗi code",
+        "note": "totalSpent cộng cả đơn huỷ"
+      },
+      {
+        "id": "AC6",
+        "text": "Giữ trạng thái khi xoay màn hình",
+        "status": "Lỗi code",
+        "note": "Screen dùng remember nên mất đơn đã huỷ"
+      }
+    ]
+  }
 }
