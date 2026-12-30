@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "ticket": "AND-205",
+  "branch": "feature/AND-205-voucher-cap",
+  "base": "master",
+  "testcases": [
+    {
+      "id": "AND-205-UT-01",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Đơn 100k giảm 10%",
+      "steps": [
+        "Gọi calculateDiscount với 100000, SALE10"
+      ],
+      "expected": "10000",
+      "auto_ref": "com.demo.voucher.VoucherCalculatorTest.order100k_returnsTenPercent",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-205-UT-02",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Ngay dưới biên trần",
+      "steps": [
+        "Gọi calculateDiscount với 199990, SALE10"
+      ],
+      "expected": "19999",
+      "auto_ref": "com.demo.voucher.VoucherCalculatorTest.orderJustBelowBoundary_isNotCapped",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-205-UT-03",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Đúng biên trần 200k",
+      "steps": [
+        "Gọi calculateDiscount với 200000, SALE10"
+      ],
+      "expected": "20000",
+      "auto_ref": "com.demo.voucher.VoucherCalculatorTest.order200k_returnsExactlyCap",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-205-UT-04",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Ngay trên biên trần",
+      "steps": [
+        "Gọi calculateDiscount với 200010, SALE10"
+      ],
+      "expected": "20000",
+      "auto_ref": "com.demo.voucher.VoucherCalculatorTest.orderJustAboveBoundary_isCapped",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-205-UT-05",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Đơn 500k bị chặn ở 20k",
+      "steps": [
+        "Gọi calculateDiscount với 500000, SALE10"
+      ],
+      "expected": "20000",
+      "auto_ref": "com.demo.voucher.VoucherCalculatorTest.order500k_isCappedAt20k",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-205-UT-06",
+      "type": "AUTO_UNIT",
+      "priority": "P3",
+      "title": "Đơn Long.MAX_VALUE không tràn số",
+      "steps": [
+        "Gọi calculateDiscount với Long.MAX_VALUE, SALE10"
+      ],
+      "expected": "20000",
+      "auto_ref": "com.demo.voucher.VoucherCalculatorTest.maxLongOrder_isCappedWithoutOverflow",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-205-UT-07",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Mã rỗng hoặc null",
+      "steps": [
+        "Gọi calculateDiscount với 500000, mã rỗng / null"
+      ],
+      "expected": "0, mã không hợp lệ",
+      "auto_ref": "com.demo.voucher.VoucherCalculatorTest.emptyOrNullCode_returnsZero",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-205-UT-08",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Mã sai định dạng",
+      "steps": [
+        "Gọi calculateDiscount với 500000, khoảng trắng / ký tự đặc biệt / có dấu"
+      ],
+      "expected": "0, mã không hợp lệ",
+      "auto_ref": "com.demo.voucher.VoucherCalculatorTest.malformedCode_returnsZero",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-205-UT-09",
+      "type": "AUTO_UNIT",
+      "priority": "P2",
+      "title": "Mã chỉ chữ, chỉ số, chữ thường",
+      "steps": [
+        "Gọi calculateDiscount với 100000, SALE / 2026 / sale10 / A"
+      ],
+      "expected": "10000",
+      "auto_ref": "com.demo.voucher.VoucherCalculatorTest.lettersOnlyDigitsOnlyAndLowercaseCodes_areValid",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-205-UT-10",
+      "type": "AUTO_UNIT",
+      "priority": "P2",
+      "title": "Đơn 0 đồng",
+      "steps": [
+        "Gọi calculateDiscount với 0, SALE10"
+      ],
+      "expected": "0",
+      "auto_ref": "com.demo.voucher.VoucherCalculatorTest.zeroOrder_returnsZero",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-205-UT-11",
+      "type": "AUTO_UNIT",
+      "priority": "P2",
+      "title": "Đơn âm",
+      "steps": [
+        "Gọi calculateDiscount với -100000 và Long.MIN_VALUE, SALE10"
+      ],
+      "expected": "0",
+      "auto_ref": "com.demo.voucher.VoucherCalculatorTest.negativeOrder_returnsZero",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-205-SM-01",
+      "type": "AUTO_SMOKE",
+      "priority": "P1",
+      "title": "Build APK debug",
+      "steps": [
+        "Chạy ./gradlew assembleDebug"
+      ],
+      "expected": "Build thành công, có file APK",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-205-SM-02",
+      "type": "AUTO_SMOKE",
+      "priority": "P1",
+      "title": "Áp mã hợp lệ trên màn hình",
+      "steps": [
+        "Mở app",
+        "Nhập SALE10",
+        "Bấm Áp dụng"
+      ],
+      "expected": "Hiện 'Số tiền được giảm: 20,000 VNĐ', không có lỗi",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-205-SM-03",
+      "type": "AUTO_SMOKE",
+      "priority": "P1",
+      "title": "Áp mã rỗng trên màn hình",
+      "steps": [
+        "Mở app",
+        "Để trống mã",
+        "Bấm Áp dụng"
+      ],
+      "expected": "Hiện lỗi 'Mã giảm giá không hợp lệ', số tiền giảm 0 VNĐ",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-205-MN-01",
+      "type": "MANUAL",
+      "priority": "P1",
+      "title": "Lỗi hiển thị đỏ, đúng vị trí",
+      "steps": [
+        "Nhập SALE@10",
+        "Bấm Áp dụng"
+      ],
+      "expected": "Chữ lỗi màu đỏ nằm ngay dưới ô nhập",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-205-MN-02",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Sửa mã thì xoá lỗi và kết quả cũ",
+      "steps": [
+        "Áp một mã sai rồi sửa mã",
+        "Áp SALE10 rồi sửa mã"
+      ],
+      "expected": "Lỗi biến mất, số tiền giảm về 0 VNĐ",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-205-MN-03",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Bàn phím tự thêm khoảng trắng",
+      "steps": [
+        "Nhập mã bằng gợi ý của bàn phím",
+        "Bấm Áp dụng"
+      ],
+      "expected": "Ghi nhận mã có bị thêm khoảng trắng và báo lỗi hay không",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-205-MN-04",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Xoay màn hình giữ trạng thái",
+      "steps": [
+        "Áp mã (hợp lệ, rồi không hợp lệ)",
+        "Xoay màn hình"
+      ],
+      "expected": "Mã, lỗi và số tiền giảm được giữ nguyên",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-205-MN-05",
+      "type": "MANUAL",
+      "priority": "P3",
+      "title": "Font lớn, dark mode, màn hình nhỏ",
+      "steps": [
+        "Đặt cỡ chữ lớn nhất, bật dark mode",
+        "Áp một mã sai"
+      ],
+      "expected": "Chữ không bị cắt, lỗi đỏ đọc được",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    }
+  ]
+}
