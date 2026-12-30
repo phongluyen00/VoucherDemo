@@ -357,5 +357,47 @@
       "manual_note": null,
       "needs_retest": false
     }
+  ],
+  "release_note": {
+    "summary": "Thêm form thông tin giao hàng và kiểm tra dữ liệu nhập.",
+    "changes": [
+      "Họ tên 2 đến 50 ký tự",
+      "Số điện thoại 10 số bắt đầu bằng 0, chấp nhận +84",
+      "Địa chỉ từ 10 ký tự, ghi chú tối đa 200"
+    ],
+    "test_focus": [
+      "Dữ liệu biên và dữ liệu sai",
+      "Bàn phím trên màn hình nhỏ"
+    ],
+    "known_issues": [
+      "Số +84 bị từ chối",
+      "Ghi chú đúng 200 ký tự bị từ chối"
+    ]
+  },
+  "review": [
+    {
+      "severity": "Vừa",
+      "title": "Tên toàn dấu cách vẫn hợp lệ",
+      "file": "FormValidator.kt",
+      "current": "name.length in 2..50",
+      "fix": "name.trim().length in 2..50",
+      "test": "name_blankIsRejected"
+    },
+    {
+      "severity": "Nặng",
+      "title": "Số +84 bị từ chối",
+      "file": "FormValidator.kt",
+      "current": "PHONE.matches(phone.replace(\" \", \"\"))",
+      "fix": "PHONE.matches(phone.replace(\" \", \"\").replaceFirst(Regex(\"^\\\\+84\"), \"0\"))",
+      "test": "phone_plus84IsAccepted"
+    },
+    {
+      "severity": "Nhẹ",
+      "title": "Ghi chú đúng 200 ký tự bị từ chối",
+      "file": "FormValidator.kt",
+      "current": "note.length < 200",
+      "fix": "note.length <= 200",
+      "test": "note_exactly200IsAccepted"
+    }
   ]
 }
