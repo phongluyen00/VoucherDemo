@@ -283,5 +283,46 @@
       "fix": "ShippingCalculator.fee(subtotal)",
       "test": "checkout_freeShippingUsesSubtotalBeforeDiscount"
     }
-  ]
+  ],
+  "requirement": {
+    "title": "[Jira giả lập] AND-206: Thanh toán giỏ hàng và mã giảm giá",
+    "criteria": [
+      {
+        "id": "AC1",
+        "text": "Tạm tính = tổng (đơn giá × số lượng)",
+        "status": "Lỗi code",
+        "note": "Cart.kt chưa nhân số lượng"
+      },
+      {
+        "id": "AC2",
+        "text": "Nhận mã SALE10, SALE20 không phân biệt hoa thường",
+        "status": "Lỗi code",
+        "note": "VoucherCatalog.find so sánh đúng hoa thường"
+      },
+      {
+        "id": "AC3",
+        "text": "SALE10 giảm 10% tối đa 20.000; SALE20 giảm 20% tối đa 50.000",
+        "status": "Đạt",
+        "note": ""
+      },
+      {
+        "id": "AC4",
+        "text": "SALE20 áp dụng cho đơn từ 200.000 trở lên",
+        "status": "Lỗi code",
+        "note": "Đơn đúng 200.000 không được giảm"
+      },
+      {
+        "id": "AC5",
+        "text": "Đơn chưa đủ mức tối thiểu phải báo rõ lý do",
+        "status": "Thiếu",
+        "note": "Màn hình chỉ hiện giảm 0, không có thông báo"
+      },
+      {
+        "id": "AC6",
+        "text": "Miễn phí giao cho đơn từ 500.000, tính theo tạm tính trước giảm",
+        "status": "Lỗi code",
+        "note": "Sai ở mốc 500.000 và đang tính theo tiền sau giảm"
+      }
+    ]
+  }
 }
