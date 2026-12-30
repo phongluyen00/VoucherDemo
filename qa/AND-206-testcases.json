@@ -18,7 +18,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Tạm tính = tổng (đơn giá × số lượng) của các dòng",
-      "input": "Áo 150.000 × 2, quần 200.000 × 1"
+      "input": "Áo 150.000 × 2, quần 200.000 × 1",
+      "screen": "Thanh toán",
+      "feature": "Giỏ hàng, tạm tính"
     },
     {
       "id": "AND-206-UT-02",
@@ -34,7 +36,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Dòng có số lượng 0 hoặc giá âm không được cộng",
-      "input": "100.000 × 1; 50.000 × 0; -1 × 3"
+      "input": "100.000 × 1; 50.000 × 0; -1 × 3",
+      "screen": "Thanh toán",
+      "feature": "Giỏ hàng, tạm tính"
     },
     {
       "id": "AND-206-UT-03",
@@ -50,7 +54,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Gõ mã chữ thường vẫn nhận",
-      "input": "Mã \"sale10\""
+      "input": "Mã \"sale10\"",
+      "screen": "Thanh toán",
+      "feature": "Mã giảm giá"
     },
     {
       "id": "AND-206-UT-04",
@@ -66,7 +72,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Mã lạ không được nhận",
-      "input": "Mã \"NOPE\""
+      "input": "Mã \"NOPE\"",
+      "screen": "Thanh toán",
+      "feature": "Mã giảm giá"
     },
     {
       "id": "AND-206-UT-05",
@@ -82,7 +90,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Đơn đúng bằng mức tối thiểu vẫn được giảm",
-      "input": "Đơn 200.000, mã SALE20"
+      "input": "Đơn 200.000, mã SALE20",
+      "screen": "Thanh toán",
+      "feature": "Mã giảm giá"
     },
     {
       "id": "AND-206-UT-06",
@@ -98,7 +108,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Mức giảm của SALE20 không vượt trần",
-      "input": "Đơn 1.000.000, mã SALE20"
+      "input": "Đơn 1.000.000, mã SALE20",
+      "screen": "Thanh toán",
+      "feature": "Mã giảm giá"
     },
     {
       "id": "AND-206-UT-07",
@@ -114,7 +126,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Đơn đúng 500.000 được miễn phí giao",
-      "input": "Tạm tính 500.000"
+      "input": "Tạm tính 500.000",
+      "screen": "Thanh toán",
+      "feature": "Phí giao hàng"
     },
     {
       "id": "AND-206-UT-08",
@@ -130,7 +144,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Đơn dưới 500.000 phải trả phí giao",
-      "input": "Tạm tính 499.000"
+      "input": "Tạm tính 499.000",
+      "screen": "Thanh toán",
+      "feature": "Phí giao hàng"
     },
     {
       "id": "AND-206-UT-09",
@@ -146,7 +162,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Miễn phí giao xét theo tiền trước khi giảm",
-      "input": "Đơn 510.000, mã SALE10"
+      "input": "Đơn 510.000, mã SALE10",
+      "screen": "Thanh toán",
+      "feature": "Phí giao hàng"
     },
     {
       "id": "AND-206-SM-01",
@@ -176,7 +194,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Thanh toán",
+      "feature": "Giỏ hàng, tạm tính"
     },
     {
       "id": "AND-206-MN-02",
@@ -191,7 +211,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Thanh toán",
+      "feature": "Mã giảm giá"
     },
     {
       "id": "AND-206-MN-03",
@@ -206,7 +228,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Thanh toán",
+      "feature": "Mã giảm giá"
     },
     {
       "id": "AND-206-MN-04",
@@ -221,7 +245,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Thanh toán",
+      "feature": "Mã giảm giá"
     }
   ],
   "task_title": "Thanh toán giỏ hàng và mã giảm giá",
