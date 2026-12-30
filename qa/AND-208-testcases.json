@@ -221,6 +221,141 @@
       "manual_status": null,
       "manual_note": null,
       "needs_retest": false
+    },
+    {
+      "id": "AND-208-MN-05",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Số điện thoại dạng +84",
+      "steps": [
+        "Nhập +84912345678, các ô khác hợp lệ",
+        "Bấm Đặt hàng"
+      ],
+      "expected": "Đặt hàng thành công",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-208-MN-06",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Họ tên toàn dấu cách",
+      "steps": [
+        "Nhập 4 dấu cách vào Họ tên",
+        "Bấm Đặt hàng"
+      ],
+      "expected": "Báo Họ tên không hợp lệ",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-208-MN-07",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Số điện thoại có chữ",
+      "steps": [
+        "Nhập 09abc45678",
+        "Bấm Đặt hàng"
+      ],
+      "expected": "Báo Số điện thoại không hợp lệ",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-208-MN-08",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Chỉ sai một ô",
+      "steps": [
+        "Nhập địa chỉ \"Hà Nội\", các ô khác đúng",
+        "Bấm Đặt hàng"
+      ],
+      "expected": "Chỉ báo Địa chỉ quá ngắn",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-208-MN-09",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Ghi chú đúng 200 ký tự",
+      "steps": [
+        "Dán 200 ký tự vào Ghi chú, các ô khác đúng",
+        "Bấm Đặt hàng"
+      ],
+      "expected": "Đặt hàng thành công",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-208-MN-10",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Ghi chú 201 ký tự",
+      "steps": [
+        "Dán 201 ký tự vào Ghi chú",
+        "Bấm Đặt hàng"
+      ],
+      "expected": "Báo Ghi chú quá dài",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-208-MN-11",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Xoay màn hình giữ dữ liệu",
+      "steps": [
+        "Nhập cả 4 ô",
+        "Xoay màn hình"
+      ],
+      "expected": "Dữ liệu 4 ô vẫn còn",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-208-MN-12",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Tên tiếng Việt có dấu",
+      "steps": [
+        "Gõ \"Nguyễn Thị Hồng\" bằng bàn phím tiếng Việt",
+        "Đặt hàng"
+      ],
+      "expected": "Hiện đúng dấu, không báo lỗi tên",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-208-MN-13",
+      "type": "MANUAL",
+      "priority": "P2",
+      "title": "Cỡ chữ lớn nhất",
+      "steps": [
+        "Đặt cỡ chữ lớn nhất",
+        "Gửi form trống"
+      ],
+      "expected": "Các dòng lỗi đọc được đầy đủ",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
     }
   ]
 }
