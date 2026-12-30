@@ -278,6 +278,38 @@
       "manual_status": null,
       "manual_note": null,
       "needs_retest": false
+    },
+    {
+      "id": "AND-205-MN-06",
+      "type": "MANUAL",
+      "priority": "P1",
+      "title": "Bàn phím không che nút Áp dụng (màn hình nhỏ, dọc)",
+      "steps": [
+        "Dùng máy hoặc emulator màn hình nhỏ, ưu tiên cả API 24-34 và API 35",
+        "Mở app, chạm ô nhập mã",
+        "Nhập SALE@10, bấm Áp dụng khi bàn phím đang mở"
+      ],
+      "expected": "Nút Áp dụng nhìn thấy trọn vẹn và bấm được; lỗi đỏ và dòng kết quả xem được",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-205-MN-07",
+      "type": "MANUAL",
+      "priority": "P1",
+      "title": "Bàn phím không che nút Áp dụng (màn hình nhỏ, ngang)",
+      "steps": [
+        "Xoay ngang màn hình nhỏ",
+        "Chạm ô nhập mã",
+        "Đóng hoặc cuộn khi cần, rồi bấm Áp dụng"
+      ],
+      "expected": "Vẫn tới được nút Áp dụng khi bàn phím đang mở",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
     }
   ]
 }
