@@ -61,34 +61,52 @@
         "id": "AC2",
         "text": "Đăng nhập: mật khẩu từ 8 ký tự, có chữ và số",
         "status": "Lỗi code",
-        "note": "Đang nhận từ 6 ký tự"
+        "note": "Đang nhận từ 6 ký tự",
+        "tests": [
+          "password_sevenCharsIsRejected"
+        ]
       },
       {
         "id": "AC3",
-        "text": "Đăng nhập: khoá sau 5 lần sai, mở lại app vẫn khoá",
+        "text": "Đăng nhập: khoá sau 5 lần sai",
         "status": "Lỗi code",
-        "note": "Khoá ở lần 6, tắt app là mất khoá"
+        "note": "Khoá ở lần 6",
+        "tests": [
+          "lock_atFiveFails"
+        ]
       },
       {
-        "id": "AC4",
+        "text": "Đăng nhập: tắt app mở lại vẫn khoá",
+        "status": "Lỗi code",
+        "note": "Tắt app là mất khoá (chưa có cách sửa tự động)",
+        "id": "AC4"
+      },
+      {
+        "id": "AC5",
         "text": "Trang chủ: nút Giỏ hàng hiện tổng số lượng",
         "status": "Sai tài liệu",
         "note": "Đang hiện số loại sản phẩm"
       },
       {
-        "id": "AC5",
+        "id": "AC6",
         "text": "Giỏ hàng: số lượng mỗi sản phẩm từ 1 đến 10",
         "status": "Lỗi code",
-        "note": "Giảm được về 0"
-      },
-      {
-        "id": "AC6",
-        "text": "Hồ sơ: từ 13 tuổi, dữ liệu sai thì báo lỗi",
-        "status": "Lỗi code",
-        "note": "Bỏ trống năm sinh làm crash"
+        "note": "Giảm được về 0",
+        "tests": [
+          "quantity_neverBelowOne"
+        ]
       },
       {
         "id": "AC7",
+        "text": "Hồ sơ: từ 13 tuổi, dữ liệu sai thì báo lỗi",
+        "status": "Lỗi code",
+        "note": "Bỏ trống năm sinh làm crash",
+        "tests": [
+          "year_blankIsRejected"
+        ]
+      },
+      {
+        "id": "AC8",
         "text": "Hồ sơ: ô năm sinh mở bàn phím số",
         "status": "Thiếu",
         "note": "Chưa đặt keyboardOptions"
