@@ -16,7 +16,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -27,7 +26,10 @@ import androidx.compose.ui.unit.dp
 import java.text.NumberFormat
 import java.util.Locale
 
-private const val SAMPLE_ORDER_TOTAL = 500_000L
+private val SAMPLE_ITEMS = listOf(
+    CartItem("Áo thun", unitPrice = 150_000L, quantity = 2),
+    CartItem("Quần jean", unitPrice = 200_000L, quantity = 1),
+)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -45,8 +47,10 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun VoucherScreen() {
     var voucherCode by rememberSaveable { mutableStateOf("") }
-    var discount by rememberSaveable { mutableLongStateOf(0L) }
+    var appliedCode by rememberSaveable { mutableStateOf<String?>(null) }
     var showError by rememberSaveable { mutableStateOf(false) }
+
+    val result = CheckoutCalculator.checkout(SAMPLE_ITEMS, appliedCode)
 
     Column(
         modifier = Modifier
@@ -54,13 +58,16 @@ fun VoucherScreen() {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text("Đơn hàng mẫu: ${formatVnd(SAMPLE_ORDER_TOTAL)}")
+        SAMPLE_ITEMS.forEach { item ->
+            Text("${item.name} x${item.quantity}: ${formatVnd(item.unitPrice * item.quantity)}")
+        }
+        Text("Tạm tính: ${formatVnd(result.subtotal)}", modifier = Modifier.testTag("subtotalText"))
         OutlinedTextField(
             value = voucherCode,
             onValueChange = {
                 voucherCode = it
                 // Mã đã đổi thì kết quả và lỗi cũ không còn đúng.
-                discount = 0L
+                appliedCode = null
                 showError = false
             },
             label = { Text("Mã giảm giá") },
@@ -83,16 +90,22 @@ fun VoucherScreen() {
         )
         Button(
             onClick = {
-                showError = !VoucherCalculator.isValidCode(voucherCode)
-                discount = VoucherCalculator.calculateDiscount(SAMPLE_ORDER_TOTAL, voucherCode)
+                showError = VoucherCatalog.find(voucherCode) == null
+                appliedCode = voucherCode.takeUnless { showError }
             },
             modifier = Modifier.testTag("applyButton"),
         ) {
             Text("Áp dụng")
         }
         Text(
-            text = "Số tiền được giảm: ${formatVnd(discount)}",
+            text = "Số tiền được giảm: ${formatVnd(result.discount)}",
             modifier = Modifier.testTag("discountText"),
+        )
+        Text("Phí giao hàng: ${formatVnd(result.shipping)}", modifier = Modifier.testTag("shippingText"))
+        Text(
+            text = "Tổng thanh toán: ${formatVnd(result.total)}",
+            style = MaterialTheme.typography.titleLarge,
+            modifier = Modifier.testTag("totalText"),
         )
     }
 }
