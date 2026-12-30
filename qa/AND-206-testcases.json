@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "jira_key": "AND-206",
+  "branch": "feature/AND-206-checkout-demo",
+  "base": "master",
+  "testcases": [
+    {
+      "id": "AND-206-UT-01",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Tạm tính nhân theo số lượng",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "150k x2 + 200k = 500000",
+      "auto_ref": "com.demo.voucher.CheckoutTest.subtotal_multipliesByQuantity",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-206-UT-02",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Bỏ qua dòng giá hoặc số lượng không dương",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "100000",
+      "auto_ref": "com.demo.voucher.CheckoutTest.subtotal_ignoresNonPositiveLines",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-206-UT-03",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Mã không phân biệt hoa thường",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "sale10 tìm được voucher",
+      "auto_ref": "com.demo.voucher.CheckoutTest.find_isCaseInsensitive",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-206-UT-04",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Mã không tồn tại",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "Không có voucher",
+      "auto_ref": "com.demo.voucher.CheckoutTest.find_unknownCodeReturnsNull",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-206-UT-05",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Áp được SALE20 đúng mức tối thiểu 200k",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "Giảm 40000",
+      "auto_ref": "com.demo.voucher.CheckoutTest.discount_appliesAtMinimumOrder",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-206-UT-06",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "SALE20 bị chặn ở 50k",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "Giảm 50000",
+      "auto_ref": "com.demo.voucher.CheckoutTest.discount_isCapped",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-206-UT-07",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Miễn phí giao từ đúng 500k",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "Phí 0",
+      "auto_ref": "com.demo.voucher.CheckoutTest.shipping_isFreeAtThreshold",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-206-UT-08",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Dưới 500k tính phí giao",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "Phí 30000",
+      "auto_ref": "com.demo.voucher.CheckoutTest.shipping_isChargedBelowThreshold",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-206-UT-09",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Miễn phí giao tính theo tiền trước giảm",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "Phí 0, tổng 490000",
+      "auto_ref": "com.demo.voucher.CheckoutTest.checkout_freeShippingUsesSubtotalBeforeDiscount",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-206-SM-01",
+      "type": "AUTO_SMOKE",
+      "priority": "P1",
+      "title": "Build APK debug",
+      "steps": [
+        "./gradlew assembleDebug"
+      ],
+      "expected": "Build thành công",
+      "auto_ref": "build",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-206-MN-01",
+      "type": "MANUAL",
+      "priority": "P1",
+      "title": "Màn hình thanh toán hiện đúng đơn mẫu",
+      "steps": [
+        "Mở app"
+      ],
+      "expected": "Tạm tính 500,000; giảm 0; phí giao 0; tổng 500,000",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-206-MN-02",
+      "type": "MANUAL",
+      "priority": "P1",
+      "title": "Áp mã SALE10",
+      "steps": [
+        "Nhập SALE10",
+        "Bấm Áp dụng"
+      ],
+      "expected": "Giảm 20,000; phí giao 0; tổng 480,000",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-206-MN-03",
+      "type": "MANUAL",
+      "priority": "P1",
+      "title": "Áp mã chữ thường",
+      "steps": [
+        "Nhập sale20",
+        "Bấm Áp dụng"
+      ],
+      "expected": "Giảm 50,000; phí giao 0; tổng 450,000",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-206-MN-04",
+      "type": "MANUAL",
+      "priority": "P1",
+      "title": "Mã không tồn tại",
+      "steps": [
+        "Nhập NOPE",
+        "Bấm Áp dụng"
+      ],
+      "expected": "Lỗi đỏ dưới ô nhập; tổng 500,000",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    }
+  ]
+}
