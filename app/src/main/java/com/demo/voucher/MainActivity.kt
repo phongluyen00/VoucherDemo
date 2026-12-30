@@ -2,6 +2,7 @@ package com.demo.voucher
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -35,12 +36,51 @@ class MainActivity : ComponentActivity() {
         setContent {
             MaterialTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    VoucherScreen()
+                    ShopApp()
                 }
             }
         }
     }
 }
+
+private enum class Page { HOME, CART, PROFILE }
+
+@Composable
+fun ShopApp() {
+    var email by rememberSaveable { mutableStateOf("") }
+    var page by rememberSaveable { mutableStateOf(Page.HOME) }
+    // Giỏ mẫu; chỉ giữ số lượng để khôi phục được khi xoay màn hình.
+    var quantities by rememberSaveable { mutableStateOf(intArrayOf(1, 2)) }
+    val lines = SAMPLE_LINES.mapIndexed { index, line -> line.copy(quantity = quantities[index]) }
+        .filter { quantities[it.id - 1] >= 0 }
+
+    BackHandler(enabled = email.isNotEmpty() && page != Page.HOME) { page = Page.HOME }
+    when {
+        email.isEmpty() -> LoginScreen(onLoggedIn = { email = it; page = Page.HOME })
+        page == Page.CART -> CartScreen(
+            lines = lines,
+            onChange = { updated ->
+                quantities = IntArray(SAMPLE_LINES.size) { index ->
+                    updated.firstOrNull { it.id == index + 1 }?.quantity ?: -1
+                }
+            },
+            onBack = { page = Page.HOME },
+        )
+        page == Page.PROFILE -> ProfileScreen(onBack = { page = Page.HOME })
+        else -> HomeScreen(
+            email = email,
+            cartCount = lines.size,
+            onCart = { page = Page.CART },
+            onProfile = { page = Page.PROFILE },
+            onLogout = { email = "" },
+        )
+    }
+}
+
+private val SAMPLE_LINES = listOf(
+    ShopLine(1, "Áo thun", 150_000L, 1),
+    ShopLine(2, "Tất", 30_000L, 2),
+)
 
 @Composable
 fun VoucherScreen() {

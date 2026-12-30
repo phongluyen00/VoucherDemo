@@ -1,0 +1,549 @@
+{
+  "branch": "feature/AND-210-multi-screen",
+  "jira_key": "AND-210",
+  "task_title": "Đăng nhập, trang chủ, giỏ hàng, hồ sơ",
+  "release_note": {
+    "summary": "Thêm 4 màn hình: Đăng nhập, Trang chủ, Giỏ hàng, Hồ sơ.",
+    "changes": [
+      "Tài khoản thử: email bất kỳ đúng định dạng, mật khẩu demo1234"
+    ],
+    "test_focus": [
+      "Khoá tài khoản",
+      "Số lượng trong giỏ",
+      "Nhập sai ở màn Hồ sơ"
+    ],
+    "known_issues": []
+  },
+  "review": [
+    {
+      "severity": "Nặng",
+      "title": "Bỏ trống hoặc nhập chữ vào năm sinh làm app crash",
+      "file": "ProfileRules.kt",
+      "current": "val year = text.trim().toInt()",
+      "fix": "val year = text.trim().toIntOrNull() ?: return false",
+      "test": "year_blankIsRejected"
+    },
+    {
+      "severity": "Vừa",
+      "title": "Mật khẩu 6, 7 ký tự vẫn được nhận",
+      "file": "LoginRules.kt",
+      "current": "password.length >= 6",
+      "fix": "password.length >= 8",
+      "test": "password_sevenCharsIsRejected"
+    },
+    {
+      "severity": "Nặng",
+      "title": "Sai 5 lần chưa khoá",
+      "file": "LoginRules.kt",
+      "current": "failCount > MAX_FAILS",
+      "fix": "failCount >= MAX_FAILS",
+      "test": "lock_atFiveFails"
+    },
+    {
+      "severity": "Vừa",
+      "title": "Số lượng giảm được về 0",
+      "file": "ShopCart.kt",
+      "current": "coerceIn(0, MAX_QUANTITY)",
+      "fix": "coerceIn(1, MAX_QUANTITY)",
+      "test": "quantity_neverBelowOne"
+    }
+  ],
+  "requirement": {
+    "title": "[Jira giả lập] AND-210: Mua sắm cơ bản",
+    "criteria": [
+      {
+        "id": "AC1",
+        "text": "Đăng nhập: email đúng định dạng",
+        "status": "Đạt",
+        "note": ""
+      },
+      {
+        "id": "AC2",
+        "text": "Đăng nhập: mật khẩu từ 8 ký tự, có chữ và số",
+        "status": "Lỗi code",
+        "note": "Đang nhận từ 6 ký tự"
+      },
+      {
+        "id": "AC3",
+        "text": "Đăng nhập: khoá sau 5 lần sai, mở lại app vẫn khoá",
+        "status": "Lỗi code",
+        "note": "Khoá ở lần 6, tắt app là mất khoá"
+      },
+      {
+        "id": "AC4",
+        "text": "Trang chủ: nút Giỏ hàng hiện tổng số lượng",
+        "status": "Sai tài liệu",
+        "note": "Đang hiện số loại sản phẩm"
+      },
+      {
+        "id": "AC5",
+        "text": "Giỏ hàng: số lượng mỗi sản phẩm từ 1 đến 10",
+        "status": "Lỗi code",
+        "note": "Giảm được về 0"
+      },
+      {
+        "id": "AC6",
+        "text": "Hồ sơ: từ 13 tuổi, dữ liệu sai thì báo lỗi",
+        "status": "Lỗi code",
+        "note": "Bỏ trống năm sinh làm crash"
+      },
+      {
+        "id": "AC7",
+        "text": "Hồ sơ: ô năm sinh mở bàn phím số",
+        "status": "Thiếu",
+        "note": "Chưa đặt keyboardOptions"
+      }
+    ]
+  },
+  "testcases": [
+    {
+      "id": "AND-210-UT-01",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "screen": "Đăng nhập",
+      "feature": "Email",
+      "title": "Email đúng định dạng được chấp nhận",
+      "check": "Email đúng định dạng được chấp nhận",
+      "auto_ref": "com.demo.voucher.LoginRulesTest.email_validIsAccepted",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-UT-02",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "screen": "Đăng nhập",
+      "feature": "Email",
+      "title": "Email thiếu tên miền bị từ chối",
+      "check": "Email thiếu tên miền bị từ chối",
+      "auto_ref": "com.demo.voucher.LoginRulesTest.email_missingDomainIsRejected",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-UT-03",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "screen": "Đăng nhập",
+      "feature": "Mật khẩu",
+      "title": "Mật khẩu 7 ký tự bị từ chối",
+      "check": "Mật khẩu 7 ký tự bị từ chối",
+      "auto_ref": "com.demo.voucher.LoginRulesTest.password_sevenCharsIsRejected",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-UT-04",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "screen": "Đăng nhập",
+      "feature": "Mật khẩu",
+      "title": "Mật khẩu 8 ký tự có chữ và số được chấp nhận",
+      "check": "Mật khẩu 8 ký tự có chữ và số được chấp nhận",
+      "auto_ref": "com.demo.voucher.LoginRulesTest.password_eightCharsIsAccepted",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-UT-05",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "screen": "Đăng nhập",
+      "feature": "Khoá tài khoản",
+      "title": "Sai đúng 5 lần thì khoá",
+      "check": "Sai đúng 5 lần thì khoá",
+      "auto_ref": "com.demo.voucher.LoginRulesTest.lock_atFiveFails",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-UT-06",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "screen": "Giỏ hàng",
+      "feature": "Số lượng",
+      "title": "Giảm ở mức 1 vẫn là 1",
+      "check": "Giảm ở mức 1 vẫn là 1",
+      "auto_ref": "com.demo.voucher.ShopCartTest.quantity_neverBelowOne",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-UT-07",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "screen": "Giỏ hàng",
+      "feature": "Số lượng",
+      "title": "Không tăng quá 10",
+      "check": "Không tăng quá 10",
+      "auto_ref": "com.demo.voucher.ShopCartTest.quantity_cappedAtTen",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-UT-08",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "screen": "Giỏ hàng",
+      "feature": "Xoá sản phẩm",
+      "title": "Chỉ xoá đúng sản phẩm",
+      "check": "Chỉ xoá đúng sản phẩm",
+      "auto_ref": "com.demo.voucher.ShopCartTest.remove_onlyTarget",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-UT-09",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "screen": "Giỏ hàng",
+      "feature": "Tổng tiền",
+      "title": "Tổng nhân theo số lượng",
+      "check": "Tổng nhân theo số lượng",
+      "auto_ref": "com.demo.voucher.ShopCartTest.total_multipliesQuantity",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-UT-10",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "screen": "Hồ sơ",
+      "feature": "Tên hiển thị",
+      "title": "Tên toàn dấu cách bị từ chối",
+      "check": "Tên toàn dấu cách bị từ chối",
+      "auto_ref": "com.demo.voucher.ProfileRulesTest.name_blankIsRejected",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-UT-11",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "screen": "Hồ sơ",
+      "feature": "Năm sinh",
+      "title": "Đúng 13 tuổi được chấp nhận",
+      "check": "Đúng 13 tuổi được chấp nhận",
+      "auto_ref": "com.demo.voucher.ProfileRulesTest.year_thirteenIsAccepted",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-UT-12",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "screen": "Hồ sơ",
+      "feature": "Năm sinh",
+      "title": "Năm sinh bỏ trống không làm app crash",
+      "check": "Năm sinh bỏ trống không làm app crash",
+      "auto_ref": "com.demo.voucher.ProfileRulesTest.year_blankIsRejected",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-SM-01",
+      "type": "AUTO_SMOKE",
+      "priority": "P0",
+      "title": "Build APK debug",
+      "auto_ref": "build",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-MN-01",
+      "type": "MANUAL",
+      "priority": "P1",
+      "screen": "Đăng nhập",
+      "feature": "Email",
+      "title": "Email sai định dạng",
+      "steps": [
+        "Nhập lan@demo, mật khẩu demo1234",
+        "Bấm Đăng nhập"
+      ],
+      "expected": "Hiện \"Email không hợp lệ\", vẫn ở màn Đăng nhập",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-MN-02",
+      "type": "MANUAL",
+      "priority": "P1",
+      "screen": "Đăng nhập",
+      "feature": "Mật khẩu",
+      "title": "Mật khẩu quá ngắn",
+      "steps": [
+        "Nhập email đúng, mật khẩu abc123",
+        "Bấm Đăng nhập"
+      ],
+      "expected": "Báo mật khẩu phải từ 8 ký tự, không tính là một lần sai",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-MN-03",
+      "type": "MANUAL",
+      "priority": "P1",
+      "screen": "Đăng nhập",
+      "feature": "Mật khẩu",
+      "title": "Mật khẩu được che",
+      "steps": [
+        "Nhập mật khẩu"
+      ],
+      "expected": "Chỉ thấy dấu chấm",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-MN-04",
+      "type": "MANUAL",
+      "priority": "P0",
+      "screen": "Đăng nhập",
+      "feature": "Khoá tài khoản",
+      "title": "Khoá sau 5 lần sai",
+      "steps": [
+        "Nhập mật khẩu sai demo9999",
+        "Bấm Đăng nhập 5 lần"
+      ],
+      "expected": "Lần thứ 5 nút bị khoá và báo tài khoản đã khoá",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-MN-05",
+      "type": "MANUAL",
+      "priority": "P0",
+      "screen": "Đăng nhập",
+      "feature": "Khoá tài khoản",
+      "title": "Đóng app mở lại vẫn khoá",
+      "steps": [
+        "Làm khoá tài khoản",
+        "Vuốt tắt app rồi mở lại"
+      ],
+      "expected": "Tài khoản vẫn bị khoá",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-MN-06",
+      "type": "MANUAL",
+      "priority": "P0",
+      "screen": "Đăng nhập",
+      "feature": "Đăng nhập thành công",
+      "title": "Đăng nhập đúng",
+      "steps": [
+        "Nhập lan@demo.vn, mật khẩu demo1234",
+        "Bấm Đăng nhập"
+      ],
+      "expected": "Vào Trang chủ, chào \"lan\"",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-MN-07",
+      "type": "MANUAL",
+      "priority": "P0",
+      "screen": "Trang chủ",
+      "feature": "Điều hướng",
+      "title": "Mở Giỏ hàng và Hồ sơ",
+      "steps": [
+        "Bấm Giỏ hàng, rồi Quay lại",
+        "Bấm Hồ sơ của tôi, rồi nút Back của máy"
+      ],
+      "expected": "Mỗi lần đều về đúng Trang chủ",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-MN-08",
+      "type": "MANUAL",
+      "priority": "P1",
+      "screen": "Trang chủ",
+      "feature": "Đăng xuất",
+      "title": "Đăng xuất",
+      "steps": [
+        "Bấm Đăng xuất"
+      ],
+      "expected": "Về màn Đăng nhập, bấm Back không vào lại Trang chủ",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-MN-09",
+      "type": "MANUAL",
+      "priority": "P2",
+      "screen": "Trang chủ",
+      "feature": "Giỏ hàng",
+      "title": "Số trên nút Giỏ hàng",
+      "steps": [
+        "Xem nút Giỏ hàng khi có áo 1 cái và tất 2 đôi"
+      ],
+      "expected": "Hiện tổng số lượng là 3",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-MN-10",
+      "type": "MANUAL",
+      "priority": "P0",
+      "screen": "Giỏ hàng",
+      "feature": "Số lượng",
+      "title": "Giảm về dưới 1",
+      "steps": [
+        "Vào Giỏ hàng",
+        "Bấm Giảm ở Áo thun"
+      ],
+      "expected": "Số lượng vẫn là 1",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-MN-11",
+      "type": "MANUAL",
+      "priority": "P1",
+      "screen": "Giỏ hàng",
+      "feature": "Số lượng",
+      "title": "Tăng quá 10",
+      "steps": [
+        "Bấm Tăng 12 lần"
+      ],
+      "expected": "Số lượng dừng ở 10",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-MN-12",
+      "type": "MANUAL",
+      "priority": "P1",
+      "screen": "Giỏ hàng",
+      "feature": "Xoá sản phẩm",
+      "title": "Xoá hết giỏ",
+      "steps": [
+        "Bấm Xoá cả hai sản phẩm"
+      ],
+      "expected": "Hiện \"Giỏ hàng trống\", tổng 0 VNĐ",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-MN-13",
+      "type": "MANUAL",
+      "priority": "P1",
+      "screen": "Giỏ hàng",
+      "feature": "Giữ trạng thái",
+      "title": "Xoay màn hình giữ giỏ",
+      "steps": [
+        "Đổi số lượng",
+        "Xoay ngang"
+      ],
+      "expected": "Số lượng và tổng giữ nguyên",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-MN-14",
+      "type": "MANUAL",
+      "priority": "P1",
+      "screen": "Hồ sơ",
+      "feature": "Tên hiển thị",
+      "title": "Tên 1 ký tự",
+      "steps": [
+        "Nhập tên 1 ký tự, năm sinh 2000",
+        "Bấm Lưu"
+      ],
+      "expected": "Hiện \"Tên không hợp lệ\"",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-MN-15",
+      "type": "MANUAL",
+      "priority": "P0",
+      "screen": "Hồ sơ",
+      "feature": "Năm sinh",
+      "title": "Bỏ trống năm sinh",
+      "steps": [
+        "Nhập tên đúng, để trống năm sinh",
+        "Bấm Lưu"
+      ],
+      "expected": "Báo lỗi, app không bị đóng",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-MN-16",
+      "type": "MANUAL",
+      "priority": "P0",
+      "screen": "Hồ sơ",
+      "feature": "Năm sinh",
+      "title": "Năm sinh có chữ",
+      "steps": [
+        "Nhập abc vào năm sinh",
+        "Bấm Lưu"
+      ],
+      "expected": "Báo lỗi, app không bị đóng",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-MN-17",
+      "type": "MANUAL",
+      "priority": "P2",
+      "screen": "Hồ sơ",
+      "feature": "Năm sinh",
+      "title": "Bàn phím số",
+      "steps": [
+        "Chạm ô Năm sinh"
+      ],
+      "expected": "Mở bàn phím số",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    }
+  ]
+}
