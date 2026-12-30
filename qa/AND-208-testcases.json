@@ -451,13 +451,19 @@
         "id": "AC1",
         "text": "Họ tên 2 đến 50 ký tự, không tính khoảng trắng đầu cuối",
         "status": "Lỗi code",
-        "note": "isValidName không trim"
+        "note": "isValidName không trim",
+        "tests": [
+          "name_blankIsRejected"
+        ]
       },
       {
         "id": "AC2",
         "text": "Số điện thoại 10 số bắt đầu bằng 0, chấp nhận +84",
         "status": "Lỗi code",
-        "note": "+84 bị từ chối"
+        "note": "+84 bị từ chối",
+        "tests": [
+          "phone_plus84IsAccepted"
+        ]
       },
       {
         "id": "AC3",
@@ -469,7 +475,10 @@
         "id": "AC4",
         "text": "Ghi chú tối đa 200 ký tự",
         "status": "Lỗi code",
-        "note": "Đúng 200 ký tự bị từ chối"
+        "note": "Đúng 200 ký tự bị từ chối",
+        "tests": [
+          "note_exactly200IsAccepted"
+        ]
       },
       {
         "id": "AC5",
