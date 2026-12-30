@@ -413,7 +413,10 @@
         "id": "AC1",
         "text": "Đơn mới nhất đứng đầu",
         "status": "Lỗi code",
-        "note": "OrderHistory.visible sắp xếp tăng dần"
+        "note": "OrderHistory.visible sắp xếp tăng dần",
+        "tests": [
+          "sort_newestFirst"
+        ]
       },
       {
         "id": "AC2",
@@ -437,7 +440,10 @@
         "id": "AC5",
         "text": "Tổng đã chi không tính đơn đã huỷ",
         "status": "Lỗi code",
-        "note": "totalSpent cộng cả đơn huỷ"
+        "note": "totalSpent cộng cả đơn huỷ",
+        "tests": [
+          "spent_excludesCancelled"
+        ]
       },
       {
         "id": "AC6",
