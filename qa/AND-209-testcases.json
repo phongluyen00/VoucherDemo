@@ -320,5 +320,50 @@
       "manual_note": null,
       "needs_retest": false
     }
+  ],
+  "release_note": {
+    "summary": "Thêm màn hình lịch sử đơn hàng: xem, lọc và huỷ đơn.",
+    "changes": [
+      "Đơn mới nhất đứng đầu",
+      "Lọc Tất cả, Chờ, Đã huỷ",
+      "Huỷ được đơn PENDING và CONFIRMED",
+      "Tổng đã chi không tính đơn huỷ"
+    ],
+    "test_focus": [
+      "Thứ tự đơn",
+      "Tổng chi sau khi huỷ",
+      "Xoay màn hình sau khi huỷ"
+    ],
+    "known_issues": [
+      "Thứ tự đang bị ngược",
+      "Tổng chi chưa trừ đơn huỷ",
+      "Xoay màn hình mất trạng thái huỷ"
+    ]
+  },
+  "review": [
+    {
+      "severity": "Vừa",
+      "title": "Sắp xếp ngược",
+      "file": "OrderHistory.kt",
+      "current": ".sortedBy { it.createdAt }",
+      "fix": ".sortedByDescending { it.createdAt }",
+      "test": "sort_newestFirst"
+    },
+    {
+      "severity": "Nặng",
+      "title": "Tổng chi tính cả đơn huỷ",
+      "file": "OrderHistory.kt",
+      "current": "orders.sumOf { it.total }",
+      "fix": "orders.filter { it.status != OrderStatus.CANCELLED }.sumOf { it.total }",
+      "test": "spent_excludesCancelled"
+    },
+    {
+      "severity": "Nặng",
+      "title": "Xoay màn hình mất đơn đã huỷ (unit test không bắt được)",
+      "file": "OrderHistoryScreen.kt",
+      "current": "var orders by remember { mutableStateOf(SAMPLE_ORDERS) }\n    var status by remember { mutableStateOf<OrderStatus?>(null) }",
+      "fix": "var cancelled by rememberSaveable { mutableStateOf(intArrayOf()) }\n    var status by rememberSaveable { mutableStateOf<OrderStatus?>(null) }\n    val orders = cancelled.fold(SAMPLE_ORDERS) { list, id -> OrderHistory.cancel(list, id) }\n// và trong onClick của nút huỷ:\n    cancelled += order.id",
+      "test": null
+    }
   ]
 }
