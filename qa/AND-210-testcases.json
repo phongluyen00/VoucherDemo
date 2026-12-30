@@ -46,6 +46,30 @@
       "current": "coerceIn(0, MAX_QUANTITY)",
       "fix": "coerceIn(1, MAX_QUANTITY)",
       "test": "quantity_neverBelowOne"
+    },
+    {
+      "severity": "Vừa",
+      "title": "Tắt app mở lại là mất khoá",
+      "file": "LoginScreen.kt",
+      "current": "var fails by rememberSaveable { mutableIntStateOf(0) }",
+      "fix": "val prefs = androidx.compose.ui.platform.LocalContext.current.getSharedPreferences(\"login\", android.content.Context.MODE_PRIVATE)\n    var fails by rememberSaveable { mutableIntStateOf(prefs.getInt(\"fails\", 0)) }\n    androidx.compose.runtime.LaunchedEffect(fails) { prefs.edit().putInt(\"fails\", fails).apply() }\n    val notifyLoggedIn = onLoggedIn\n    val onLoggedIn: (String) -> Unit = { prefs.edit().clear().apply(); notifyLoggedIn(it) }",
+      "test": null
+    },
+    {
+      "severity": "Vừa",
+      "title": "Nút Giỏ hàng hiện số loại thay vì tổng số lượng",
+      "file": "MainActivity.kt",
+      "current": "cartCount = lines.size,",
+      "fix": "cartCount = lines.sumOf { it.quantity },",
+      "test": null
+    },
+    {
+      "severity": "Vừa",
+      "title": "Ô năm sinh chưa mở bàn phím số",
+      "file": "ProfileScreen.kt",
+      "current": "modifier = Modifier.fillMaxWidth().testTag(\"yearInput\"),",
+      "fix": "keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number),\n            modifier = Modifier.fillMaxWidth().testTag(\"yearInput\"),",
+      "test": null
     }
   ],
   "requirement": {
@@ -78,14 +102,20 @@
       {
         "text": "Đăng nhập: tắt app mở lại vẫn khoá",
         "status": "Lỗi code",
-        "note": "Tắt app là mất khoá (chưa có cách sửa tự động)",
-        "id": "AC4"
+        "note": "Tắt app là mất khoá",
+        "id": "AC4",
+        "fixes": [
+          "Tắt app mở lại là mất khoá"
+        ]
       },
       {
         "id": "AC5",
         "text": "Trang chủ: nút Giỏ hàng hiện tổng số lượng",
         "status": "Sai tài liệu",
-        "note": "Đang hiện số loại sản phẩm"
+        "note": "Đang hiện số loại sản phẩm",
+        "fixes": [
+          "Nút Giỏ hàng hiện số loại thay vì tổng số lượng"
+        ]
       },
       {
         "id": "AC6",
@@ -109,7 +139,10 @@
         "id": "AC8",
         "text": "Hồ sơ: ô năm sinh mở bàn phím số",
         "status": "Thiếu",
-        "note": "Chưa đặt keyboardOptions"
+        "note": "Chưa đặt keyboardOptions",
+        "fixes": [
+          "Ô năm sinh chưa mở bàn phím số"
+        ]
       }
     ]
   },
