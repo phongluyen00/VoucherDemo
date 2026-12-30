@@ -366,5 +366,40 @@
       "fix": "return minOf(balance, orderTotal / 2 / VND_PER_POINT) / 10 * 10",
       "test": "redeem_roundsDownToTens"
     }
-  ]
+  ],
+  "requirement": {
+    "title": "[Jira giả lập] AND-207: Điểm thưởng thành viên",
+    "criteria": [
+      {
+        "id": "AC1",
+        "text": "SILVER từ 2.000.000, GOLD từ 5.000.000",
+        "status": "Lỗi code",
+        "note": "Loyalty.tier dùng > thay vì >="
+      },
+      {
+        "id": "AC2",
+        "text": "1 điểm mỗi 10.000; MEMBER ×1, SILVER ×1,2, GOLD ×1,5",
+        "status": "Đạt",
+        "note": ""
+      },
+      {
+        "id": "AC3",
+        "text": "Dùng điểm trả tối đa 50% đơn, 1 điểm = 100 VNĐ",
+        "status": "Đạt",
+        "note": ""
+      },
+      {
+        "id": "AC4",
+        "text": "Điểm dùng phải là bội số của 10",
+        "status": "Lỗi code",
+        "note": "PointRedeemer không làm tròn"
+      },
+      {
+        "id": "AC5",
+        "text": "Hiển thị số dư còn lại sau khi dùng điểm",
+        "status": "Thiếu",
+        "note": "Màn hình chỉ hiện số dư ban đầu"
+      }
+    ]
+  }
 }
