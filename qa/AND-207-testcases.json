@@ -414,7 +414,13 @@
         "id": "AC1",
         "text": "SILVER từ 2.000.000, GOLD từ 5.000.000",
         "status": "Lỗi code",
-        "note": "Loyalty.tier dùng > thay vì >="
+        "note": "Loyalty.tier dùng > thay vì >=",
+        "tests": [
+          "tier_silverAtThreshold"
+        ],
+        "fixes": [
+          "Đúng 5 triệu chưa lên GOLD (chưa có test bắt)"
+        ]
       },
       {
         "id": "AC2",
@@ -432,7 +438,10 @@
         "id": "AC4",
         "text": "Điểm dùng phải là bội số của 10",
         "status": "Lỗi code",
-        "note": "PointRedeemer không làm tròn"
+        "note": "PointRedeemer không làm tròn",
+        "tests": [
+          "redeem_roundsDownToTens"
+        ]
       },
       {
         "id": "AC5",
