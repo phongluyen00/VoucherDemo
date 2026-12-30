@@ -19,7 +19,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Tích điểm hạng thường",
-      "input": "Đơn 250.000, chưa chi tiêu"
+      "input": "Đơn 250.000, chưa chi tiêu",
+      "screen": "Điểm thưởng",
+      "feature": "Tích điểm"
     },
     {
       "id": "AND-207-UT-02",
@@ -35,7 +37,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Hạng GOLD nhân 1,5",
-      "input": "Đơn 1.000.000, đã chi 6 triệu"
+      "input": "Đơn 1.000.000, đã chi 6 triệu",
+      "screen": "Điểm thưởng",
+      "feature": "Tích điểm"
     },
     {
       "id": "AND-207-UT-03",
@@ -51,7 +55,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Đơn âm không được điểm",
-      "input": "Đơn -1"
+      "input": "Đơn -1",
+      "screen": "Điểm thưởng",
+      "feature": "Tích điểm"
     },
     {
       "id": "AND-207-UT-04",
@@ -67,7 +73,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Đúng 2 triệu lên SILVER",
-      "input": "Đã chi 2.000.000"
+      "input": "Đã chi 2.000.000",
+      "screen": "Điểm thưởng",
+      "feature": "Hạng thành viên và số dư"
     },
     {
       "id": "AND-207-UT-05",
@@ -83,7 +91,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Trên 5 triệu là GOLD",
-      "input": "Đã chi 6.000.000"
+      "input": "Đã chi 6.000.000",
+      "screen": "Điểm thưởng",
+      "feature": "Hạng thành viên và số dư"
     },
     {
       "id": "AND-207-UT-06",
@@ -99,7 +109,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Điểm trả tối đa 50% đơn",
-      "input": "5000 điểm, đơn 200.000"
+      "input": "5000 điểm, đơn 200.000",
+      "screen": "Điểm thưởng",
+      "feature": "Dùng điểm"
     },
     {
       "id": "AND-207-UT-07",
@@ -115,7 +127,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Điểm dùng làm tròn chục",
-      "input": "57 điểm, đơn 1.000.000"
+      "input": "57 điểm, đơn 1.000.000",
+      "screen": "Điểm thưởng",
+      "feature": "Dùng điểm"
     },
     {
       "id": "AND-207-UT-08",
@@ -131,7 +145,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Không có điểm",
-      "input": "0 điểm"
+      "input": "0 điểm",
+      "screen": "Điểm thưởng",
+      "feature": "Dùng điểm"
     },
     {
       "id": "AND-207-SM-01",
@@ -159,7 +175,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Điểm thưởng",
+      "feature": "Hạng thành viên và số dư"
     },
     {
       "id": "AND-207-MN-02",
@@ -173,7 +191,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Điểm thưởng",
+      "feature": "Dùng điểm"
     },
     {
       "id": "AND-207-MN-03",
@@ -188,7 +208,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Điểm thưởng",
+      "feature": "Dùng điểm"
     },
     {
       "id": "AND-207-MN-04",
@@ -203,7 +225,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Điểm thưởng",
+      "feature": "Giữ trạng thái"
     },
     {
       "id": "AND-207-MN-05",
@@ -218,7 +242,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Điểm thưởng",
+      "feature": "Tích điểm"
     },
     {
       "id": "AND-207-MN-06",
@@ -232,7 +258,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Điểm thưởng",
+      "feature": "Tích điểm"
     },
     {
       "id": "AND-207-MN-07",
@@ -246,7 +274,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Điểm thưởng",
+      "feature": "Dùng điểm"
     },
     {
       "id": "AND-207-MN-08",
@@ -261,7 +291,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Điểm thưởng",
+      "feature": "Giữ trạng thái"
     },
     {
       "id": "AND-207-MN-09",
@@ -277,7 +309,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Điểm thưởng",
+      "feature": "Giữ trạng thái"
     },
     {
       "id": "AND-207-MN-10",
@@ -292,7 +326,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Điểm thưởng",
+      "feature": "Hiển thị"
     },
     {
       "id": "AND-207-MN-11",
@@ -307,7 +343,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Điểm thưởng",
+      "feature": "Hiển thị"
     },
     {
       "id": "AND-207-MN-12",
@@ -322,7 +360,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Điểm thưởng",
+      "feature": "Hiển thị"
     }
   ],
   "release_note": {
