@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "jira_key": "AND-207",
+  "task_title": "Điểm thưởng thành viên",
+  "branch": "feature/AND-207-loyalty-points",
+  "base": "master",
+  "testcases": [
+    {
+      "id": "AND-207-UT-01",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Tích điểm hạng thường",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "25 điểm",
+      "auto_ref": "com.demo.voucher.LoyaltyTest.earn_member",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false,
+      "check": "Tích điểm hạng thường",
+      "input": "Đơn 250.000, chưa chi tiêu"
+    },
+    {
+      "id": "AND-207-UT-02",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Hạng GOLD nhân 1,5",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "150 điểm",
+      "auto_ref": "com.demo.voucher.LoyaltyTest.earn_goldMultiplier",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false,
+      "check": "Hạng GOLD nhân 1,5",
+      "input": "Đơn 1.000.000, đã chi 6 triệu"
+    },
+    {
+      "id": "AND-207-UT-03",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Đơn âm không được điểm",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "0 điểm",
+      "auto_ref": "com.demo.voucher.LoyaltyTest.earn_negativeOrderGivesNothing",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false,
+      "check": "Đơn âm không được điểm",
+      "input": "Đơn -1"
+    },
+    {
+      "id": "AND-207-UT-04",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Đúng 2 triệu lên SILVER",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "SILVER",
+      "auto_ref": "com.demo.voucher.LoyaltyTest.tier_silverAtThreshold",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false,
+      "check": "Đúng 2 triệu lên SILVER",
+      "input": "Đã chi 2.000.000"
+    },
+    {
+      "id": "AND-207-UT-05",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Trên 5 triệu là GOLD",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "GOLD",
+      "auto_ref": "com.demo.voucher.LoyaltyTest.tier_goldAboveThreshold",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false,
+      "check": "Trên 5 triệu là GOLD",
+      "input": "Đã chi 6.000.000"
+    },
+    {
+      "id": "AND-207-UT-06",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Điểm trả tối đa 50% đơn",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "Dùng 1000 điểm",
+      "auto_ref": "com.demo.voucher.LoyaltyTest.redeem_cappedAtHalfOfOrder",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false,
+      "check": "Điểm trả tối đa 50% đơn",
+      "input": "5000 điểm, đơn 200.000"
+    },
+    {
+      "id": "AND-207-UT-07",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Điểm dùng làm tròn chục",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "Dùng 50 điểm",
+      "auto_ref": "com.demo.voucher.LoyaltyTest.redeem_roundsDownToTens",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false,
+      "check": "Điểm dùng làm tròn chục",
+      "input": "57 điểm, đơn 1.000.000"
+    },
+    {
+      "id": "AND-207-UT-08",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Không có điểm",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "Dùng 0 điểm",
+      "auto_ref": "com.demo.voucher.LoyaltyTest.redeem_zeroBalance",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false,
+      "check": "Không có điểm",
+      "input": "0 điểm"
+    },
+    {
+      "id": "AND-207-SM-01",
+      "type": "AUTO_SMOKE",
+      "priority": "P1",
+      "title": "Build APK debug",
+      "steps": [],
+      "expected": "Build thành công",
+      "auto_ref": "build",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false,
+      "check": "App biên dịch và đóng gói được",
+      "input": "./gradlew assembleDebug"
+    },
+    {
+      "id": "AND-207-MN-01",
+      "type": "MANUAL",
+      "priority": "P1",
+      "title": "Hiện hạng và số dư",
+      "steps": [
+        "Mở app"
+      ],
+      "expected": "Hạng SILVER, số dư 5257 điểm",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-207-MN-02",
+      "type": "MANUAL",
+      "priority": "P1",
+      "title": "Bật dùng điểm",
+      "steps": [
+        "Bấm Dùng điểm"
+      ],
+      "expected": "Dùng 5000 điểm, cần thanh toán 500000",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-207-MN-03",
+      "type": "MANUAL",
+      "priority": "P1",
+      "title": "Bỏ dùng điểm",
+      "steps": [
+        "Bấm Dùng điểm",
+        "Bấm Bỏ dùng điểm"
+      ],
+      "expected": "Cần thanh toán trở lại 1000000",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-207-MN-04",
+      "type": "MANUAL",
+      "priority": "P1",
+      "title": "Xoay màn hình khi đang dùng điểm",
+      "steps": [
+        "Bấm Dùng điểm",
+        "Xoay màn hình"
+      ],
+      "expected": "Vẫn giữ trạng thái dùng điểm",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    }
+  ]
+}
