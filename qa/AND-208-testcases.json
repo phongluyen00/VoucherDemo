@@ -399,5 +399,46 @@
       "fix": "note.length <= 200",
       "test": "note_exactly200IsAccepted"
     }
-  ]
+  ],
+  "requirement": {
+    "title": "[Jira giả lập] AND-208: Form thông tin giao hàng",
+    "criteria": [
+      {
+        "id": "AC1",
+        "text": "Họ tên 2 đến 50 ký tự, không tính khoảng trắng đầu cuối",
+        "status": "Lỗi code",
+        "note": "isValidName không trim"
+      },
+      {
+        "id": "AC2",
+        "text": "Số điện thoại 10 số bắt đầu bằng 0, chấp nhận +84",
+        "status": "Lỗi code",
+        "note": "+84 bị từ chối"
+      },
+      {
+        "id": "AC3",
+        "text": "Địa chỉ tối thiểu 10 ký tự",
+        "status": "Đạt",
+        "note": ""
+      },
+      {
+        "id": "AC4",
+        "text": "Ghi chú tối đa 200 ký tự",
+        "status": "Lỗi code",
+        "note": "Đúng 200 ký tự bị từ chối"
+      },
+      {
+        "id": "AC5",
+        "text": "Báo lỗi ngay dưới từng ô nhập sai",
+        "status": "Sai tài liệu",
+        "note": "Code gộp mọi lỗi vào một đoạn dưới nút Đặt hàng"
+      },
+      {
+        "id": "AC6",
+        "text": "Ô số điện thoại mở bàn phím số",
+        "status": "Thiếu",
+        "note": "Chưa đặt keyboardOptions"
+      }
+    ]
+  }
 }
