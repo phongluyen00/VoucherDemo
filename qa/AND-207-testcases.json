@@ -324,5 +324,47 @@
       "manual_note": null,
       "needs_retest": false
     }
+  ],
+  "release_note": {
+    "summary": "Thêm điểm thưởng: hạng thành viên, tích điểm và dùng điểm để giảm tiền.",
+    "changes": [
+      "Hạng SILVER từ 2 triệu, GOLD từ 5 triệu",
+      "1 điểm mỗi 10.000, SILVER ×1,2 và GOLD ×1,5",
+      "1 điểm = 100 VNĐ, trả tối đa 50% đơn, dùng theo bội số 10"
+    ],
+    "test_focus": [
+      "Hạng hiển thị của đơn mẫu",
+      "Bật và tắt dùng điểm",
+      "Điểm nhận thêm"
+    ],
+    "known_issues": [
+      "Đúng 2 triệu đang hiện MEMBER nên điểm nhận thêm cũng sai"
+    ]
+  },
+  "review": [
+    {
+      "severity": "Vừa",
+      "title": "Đúng 2 triệu chưa lên SILVER",
+      "file": "Loyalty.kt",
+      "current": "totalSpent > SILVER_FROM",
+      "fix": "totalSpent >= SILVER_FROM",
+      "test": "tier_silverAtThreshold"
+    },
+    {
+      "severity": "Vừa",
+      "title": "Đúng 5 triệu chưa lên GOLD (chưa có test bắt)",
+      "file": "Loyalty.kt",
+      "current": "totalSpent > GOLD_FROM",
+      "fix": "totalSpent >= GOLD_FROM",
+      "test": null
+    },
+    {
+      "severity": "Vừa",
+      "title": "Điểm dùng không làm tròn chục",
+      "file": "PointRedeemer.kt",
+      "current": "return minOf(balance, orderTotal / 2 / VND_PER_POINT)",
+      "fix": "return minOf(balance, orderTotal / 2 / VND_PER_POINT) / 10 * 10",
+      "test": "redeem_roundsDownToTens"
+    }
   ]
 }
