@@ -19,7 +19,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Lọc đơn đang chờ",
-      "input": "3 đơn, lọc PENDING"
+      "input": "3 đơn, lọc PENDING",
+      "screen": "Lịch sử đơn hàng",
+      "feature": "Lọc đơn"
     },
     {
       "id": "AND-209-UT-02",
@@ -35,7 +37,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Không lọc thì hiện tất cả",
-      "input": "3 đơn"
+      "input": "3 đơn",
+      "screen": "Lịch sử đơn hàng",
+      "feature": "Lọc đơn"
     },
     {
       "id": "AND-209-UT-03",
@@ -51,7 +55,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Đơn mới nhất đứng đầu",
-      "input": "Đơn #1, #2, #3 theo thời gian"
+      "input": "Đơn #1, #2, #3 theo thời gian",
+      "screen": "Lịch sử đơn hàng",
+      "feature": "Sắp xếp danh sách"
     },
     {
       "id": "AND-209-UT-04",
@@ -67,7 +73,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Đơn đang chờ huỷ được",
-      "input": "Đơn PENDING"
+      "input": "Đơn PENDING",
+      "screen": "Lịch sử đơn hàng",
+      "feature": "Huỷ đơn"
     },
     {
       "id": "AND-209-UT-05",
@@ -83,7 +91,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Đơn đã giao không huỷ được",
-      "input": "Đơn DELIVERED"
+      "input": "Đơn DELIVERED",
+      "screen": "Lịch sử đơn hàng",
+      "feature": "Huỷ đơn"
     },
     {
       "id": "AND-209-UT-06",
@@ -99,7 +109,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Huỷ chỉ đổi đúng đơn",
-      "input": "Huỷ đơn #2"
+      "input": "Huỷ đơn #2",
+      "screen": "Lịch sử đơn hàng",
+      "feature": "Huỷ đơn"
     },
     {
       "id": "AND-209-UT-07",
@@ -115,7 +127,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Tổng chi không tính đơn huỷ",
-      "input": "3 đơn 100.000, 1 đơn huỷ"
+      "input": "3 đơn 100.000, 1 đơn huỷ",
+      "screen": "Lịch sử đơn hàng",
+      "feature": "Tổng đã chi"
     },
     {
       "id": "AND-209-UT-08",
@@ -131,7 +145,9 @@
       "manual_note": null,
       "needs_retest": false,
       "check": "Chưa có đơn",
-      "input": "Danh sách rỗng"
+      "input": "Danh sách rỗng",
+      "screen": "Lịch sử đơn hàng",
+      "feature": "Tổng đã chi"
     },
     {
       "id": "AND-209-SM-01",
@@ -159,7 +175,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Lịch sử đơn hàng",
+      "feature": "Sắp xếp danh sách"
     },
     {
       "id": "AND-209-MN-02",
@@ -173,7 +191,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Lịch sử đơn hàng",
+      "feature": "Huỷ đơn"
     },
     {
       "id": "AND-209-MN-03",
@@ -188,7 +208,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Lịch sử đơn hàng",
+      "feature": "Lọc đơn"
     },
     {
       "id": "AND-209-MN-04",
@@ -202,7 +224,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Lịch sử đơn hàng",
+      "feature": "Huỷ đơn"
     },
     {
       "id": "AND-209-MN-05",
@@ -216,7 +240,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Lịch sử đơn hàng",
+      "feature": "Tổng đã chi"
     },
     {
       "id": "AND-209-MN-06",
@@ -230,7 +256,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Lịch sử đơn hàng",
+      "feature": "Lọc đơn"
     },
     {
       "id": "AND-209-MN-07",
@@ -245,7 +273,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Lịch sử đơn hàng",
+      "feature": "Lọc đơn"
     },
     {
       "id": "AND-209-MN-08",
@@ -259,7 +289,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Lịch sử đơn hàng",
+      "feature": "Huỷ đơn"
     },
     {
       "id": "AND-209-MN-09",
@@ -273,7 +305,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Lịch sử đơn hàng",
+      "feature": "Huỷ đơn"
     },
     {
       "id": "AND-209-MN-10",
@@ -288,7 +322,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Lịch sử đơn hàng",
+      "feature": "Lọc đơn"
     },
     {
       "id": "AND-209-MN-11",
@@ -303,7 +339,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Lịch sử đơn hàng",
+      "feature": "Huỷ đơn"
     },
     {
       "id": "AND-209-MN-12",
@@ -318,7 +356,9 @@
       "auto_ref": null,
       "manual_status": null,
       "manual_note": null,
-      "needs_retest": false
+      "needs_retest": false,
+      "screen": "Lịch sử đơn hàng",
+      "feature": "Giữ trạng thái"
     }
   ],
   "release_note": {
