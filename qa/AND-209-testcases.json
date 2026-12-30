@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "jira_key": "AND-209",
+  "task_title": "Lịch sử đơn hàng",
+  "branch": "feature/AND-209-order-history",
+  "base": "master",
+  "testcases": [
+    {
+      "id": "AND-209-UT-01",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Lọc đơn đang chờ",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "Chỉ đơn #2",
+      "auto_ref": "com.demo.voucher.OrderHistoryTest.filter_byStatus",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false,
+      "check": "Lọc đơn đang chờ",
+      "input": "3 đơn, lọc PENDING"
+    },
+    {
+      "id": "AND-209-UT-02",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Không lọc thì hiện tất cả",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "3 đơn",
+      "auto_ref": "com.demo.voucher.OrderHistoryTest.filter_nullReturnsAll",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false,
+      "check": "Không lọc thì hiện tất cả",
+      "input": "3 đơn"
+    },
+    {
+      "id": "AND-209-UT-03",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Đơn mới nhất đứng đầu",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "Thứ tự #3, #2, #1",
+      "auto_ref": "com.demo.voucher.OrderHistoryTest.sort_newestFirst",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false,
+      "check": "Đơn mới nhất đứng đầu",
+      "input": "Đơn #1, #2, #3 theo thời gian"
+    },
+    {
+      "id": "AND-209-UT-04",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Đơn đang chờ huỷ được",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "Được huỷ",
+      "auto_ref": "com.demo.voucher.OrderHistoryTest.cancel_pendingIsAllowed",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false,
+      "check": "Đơn đang chờ huỷ được",
+      "input": "Đơn PENDING"
+    },
+    {
+      "id": "AND-209-UT-05",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Đơn đã giao không huỷ được",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "Không được huỷ",
+      "auto_ref": "com.demo.voucher.OrderHistoryTest.cancel_deliveredIsRejected",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false,
+      "check": "Đơn đã giao không huỷ được",
+      "input": "Đơn DELIVERED"
+    },
+    {
+      "id": "AND-209-UT-06",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Huỷ chỉ đổi đúng đơn",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "Đơn khác giữ nguyên",
+      "auto_ref": "com.demo.voucher.OrderHistoryTest.cancel_changesOnlyTarget",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false,
+      "check": "Huỷ chỉ đổi đúng đơn",
+      "input": "Huỷ đơn #2"
+    },
+    {
+      "id": "AND-209-UT-07",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Tổng chi không tính đơn huỷ",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "200.000",
+      "auto_ref": "com.demo.voucher.OrderHistoryTest.spent_excludesCancelled",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false,
+      "check": "Tổng chi không tính đơn huỷ",
+      "input": "3 đơn 100.000, 1 đơn huỷ"
+    },
+    {
+      "id": "AND-209-UT-08",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "title": "Chưa có đơn",
+      "steps": [
+        "Chạy unit test"
+      ],
+      "expected": "0",
+      "auto_ref": "com.demo.voucher.OrderHistoryTest.spent_emptyIsZero",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false,
+      "check": "Chưa có đơn",
+      "input": "Danh sách rỗng"
+    },
+    {
+      "id": "AND-209-SM-01",
+      "type": "AUTO_SMOKE",
+      "priority": "P1",
+      "title": "Build APK debug",
+      "steps": [],
+      "expected": "Build thành công",
+      "auto_ref": "build",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false,
+      "check": "App biên dịch và đóng gói được",
+      "input": "./gradlew assembleDebug"
+    },
+    {
+      "id": "AND-209-MN-01",
+      "type": "MANUAL",
+      "priority": "P1",
+      "title": "Thứ tự danh sách",
+      "steps": [
+        "Mở app"
+      ],
+      "expected": "Đơn #3 đứng đầu, rồi #2, #1",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-209-MN-02",
+      "type": "MANUAL",
+      "priority": "P1",
+      "title": "Huỷ đơn đang chờ",
+      "steps": [
+        "Bấm Huỷ đơn #3"
+      ],
+      "expected": "Đơn #3 thành CANCELLED, tổng chi giảm 90000",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-209-MN-03",
+      "type": "MANUAL",
+      "priority": "P1",
+      "title": "Lọc đơn đã huỷ",
+      "steps": [
+        "Huỷ một đơn",
+        "Bấm Đã huỷ"
+      ],
+      "expected": "Chỉ hiện đơn đã huỷ",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-209-MN-04",
+      "type": "MANUAL",
+      "priority": "P1",
+      "title": "Đơn đã giao không có nút huỷ",
+      "steps": [
+        "Xem đơn #1"
+      ],
+      "expected": "Không có nút Huỷ đơn #1",
+      "auto_ref": null,
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    }
+  ]
+}
