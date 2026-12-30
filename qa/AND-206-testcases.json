@@ -224,5 +224,64 @@
       "needs_retest": false
     }
   ],
-  "task_title": "Thanh toán giỏ hàng và mã giảm giá"
+  "task_title": "Thanh toán giỏ hàng và mã giảm giá",
+  "release_note": {
+    "summary": "Thêm màn hình thanh toán giỏ hàng: tạm tính, mã giảm giá, phí giao, tổng tiền.",
+    "changes": [
+      "Đơn mẫu gồm áo thun và quần jean",
+      "Mã SALE10 (10%, tối đa 20.000) và SALE20 (20%, tối đa 50.000, đơn từ 200.000)",
+      "Phí giao 30.000, miễn phí từ 500.000"
+    ],
+    "test_focus": [
+      "Tạm tính đúng theo số lượng",
+      "Gõ mã chữ thường",
+      "Phí giao ở mốc 500.000"
+    ],
+    "known_issues": [
+      "Tạm tính chưa nhân số lượng",
+      "Mã chữ thường bị báo sai"
+    ]
+  },
+  "review": [
+    {
+      "severity": "Nặng",
+      "title": "Tạm tính không nhân số lượng",
+      "file": "Cart.kt",
+      "current": ".sumOf { it.unitPrice }",
+      "fix": ".sumOf { it.unitPrice * it.quantity }",
+      "test": "subtotal_multipliesByQuantity"
+    },
+    {
+      "severity": "Vừa",
+      "title": "Mã phân biệt hoa thường",
+      "file": "VoucherCatalog.kt",
+      "current": "it.code == code }",
+      "fix": "it.code.equals(code, ignoreCase = true) }",
+      "test": "find_isCaseInsensitive"
+    },
+    {
+      "severity": "Vừa",
+      "title": "Đơn đúng mức tối thiểu không được giảm",
+      "file": "VoucherCatalog.kt",
+      "current": "subtotal <= voucher.minOrder",
+      "fix": "subtotal < voucher.minOrder",
+      "test": "discount_appliesAtMinimumOrder"
+    },
+    {
+      "severity": "Vừa",
+      "title": "Đơn đúng 500.000 vẫn tính phí giao",
+      "file": "ShippingCalculator.kt",
+      "current": "subtotal > FREE_FROM",
+      "fix": "subtotal >= FREE_FROM",
+      "test": "shipping_isFreeAtThreshold"
+    },
+    {
+      "severity": "Nặng",
+      "title": "Phí giao tính theo tiền sau giảm",
+      "file": "CheckoutCalculator.kt",
+      "current": "ShippingCalculator.fee(subtotal - discount)",
+      "fix": "ShippingCalculator.fee(subtotal)",
+      "test": "checkout_freeShippingUsesSubtotalBeforeDiscount"
+    }
+  ]
 }
