@@ -317,13 +317,19 @@
         "id": "AC1",
         "text": "Tạm tính = tổng (đơn giá × số lượng)",
         "status": "Lỗi code",
-        "note": "Cart.kt chưa nhân số lượng"
+        "note": "Cart.kt chưa nhân số lượng",
+        "tests": [
+          "subtotal_multipliesByQuantity"
+        ]
       },
       {
         "id": "AC2",
         "text": "Nhận mã SALE10, SALE20 không phân biệt hoa thường",
         "status": "Lỗi code",
-        "note": "VoucherCatalog.find so sánh đúng hoa thường"
+        "note": "VoucherCatalog.find so sánh đúng hoa thường",
+        "tests": [
+          "find_isCaseInsensitive"
+        ]
       },
       {
         "id": "AC3",
@@ -335,7 +341,10 @@
         "id": "AC4",
         "text": "SALE20 áp dụng cho đơn từ 200.000 trở lên",
         "status": "Lỗi code",
-        "note": "Đơn đúng 200.000 không được giảm"
+        "note": "Đơn đúng 200.000 không được giảm",
+        "tests": [
+          "discount_appliesAtMinimumOrder"
+        ]
       },
       {
         "id": "AC5",
@@ -347,7 +356,11 @@
         "id": "AC6",
         "text": "Miễn phí giao cho đơn từ 500.000, tính theo tạm tính trước giảm",
         "status": "Lỗi code",
-        "note": "Sai ở mốc 500.000 và đang tính theo tiền sau giảm"
+        "note": "Sai ở mốc 500.000 và đang tính theo tiền sau giảm",
+        "tests": [
+          "shipping_isFreeAtThreshold",
+          "checkout_freeShippingUsesSubtotalBeforeDiscount"
+        ]
       }
     ]
   }
