@@ -70,6 +70,14 @@
       "current": "modifier = Modifier.fillMaxWidth().testTag(\"yearInput\"),",
       "fix": "keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number),\n            modifier = Modifier.fillMaxWidth().testTag(\"yearInput\"),",
       "test": null
+    },
+    {
+      "severity": "Nặng",
+      "title": "Tổng tiền giỏ hàng quên nhân số lượng",
+      "file": "ShopCart.kt",
+      "current": "lines.sumOf { it.price }",
+      "fix": "lines.sumOf { it.price * it.quantity }",
+      "test": "total_multipliesQuantity"
     }
   ],
   "requirement": {
@@ -299,6 +307,19 @@
       "title": "Năm sinh bỏ trống không làm app crash",
       "check": "Năm sinh bỏ trống không làm app crash",
       "auto_ref": "com.demo.voucher.ProfileRulesTest.year_blankIsRejected",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
+      "id": "AND-210-UT-13",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "screen": "Hồ sơ",
+      "feature": "Tên hiển thị",
+      "title": "Tên tối đa 40 ký tự, 41 ký tự bị từ chối",
+      "check": "Tên tối đa 40 ký tự, 41 ký tự bị từ chối",
+      "auto_ref": "com.demo.voucher.ProfileRulesTest.name_limitIsForty",
       "manual_status": null,
       "manual_note": null,
       "needs_retest": false
