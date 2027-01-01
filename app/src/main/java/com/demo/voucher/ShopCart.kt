@@ -11,5 +11,5 @@ object ShopCart {
 
     fun remove(lines: List<ShopLine>, id: Int): List<ShopLine> = lines.filterNot { it.id == id }
 
-    fun total(lines: List<ShopLine>): Long = lines.sumOf { it.price * it.quantity }
+    fun total(lines: List<ShopLine>): Long = lines.sumOf { it.price }
 }

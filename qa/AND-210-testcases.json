@@ -70,6 +70,14 @@
       "current": "modifier = Modifier.fillMaxWidth().testTag(\"yearInput\"),",
       "fix": "keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number),\n            modifier = Modifier.fillMaxWidth().testTag(\"yearInput\"),",
       "test": null
+    },
+    {
+      "severity": "Nặng",
+      "title": "Tổng tiền giỏ hàng quên nhân số lượng",
+      "file": "ShopCart.kt",
+      "current": "lines.sumOf { it.price }",
+      "fix": "lines.sumOf { it.price * it.quantity }",
+      "test": "total_multipliesQuantity"
     }
   ],
   "requirement": {
