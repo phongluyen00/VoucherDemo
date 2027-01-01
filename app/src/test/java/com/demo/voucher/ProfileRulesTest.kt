@@ -11,6 +11,12 @@ class ProfileRulesTest {
     }
 
     @Test
+    fun name_limitIsForty() {
+        assertTrue(ProfileRules.isValidName("a".repeat(40)))
+        assertFalse(ProfileRules.isValidName("a".repeat(41)))
+    }
+
+    @Test
     fun year_thirteenIsAccepted() {
         assertTrue(ProfileRules.isValidBirthYear("2013", 2026))
     }

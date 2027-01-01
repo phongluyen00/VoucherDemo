@@ -304,6 +304,19 @@
       "needs_retest": false
     },
     {
+      "id": "AND-210-UT-13",
+      "type": "AUTO_UNIT",
+      "priority": "P1",
+      "screen": "Hồ sơ",
+      "feature": "Tên hiển thị",
+      "title": "Tên tối đa 40 ký tự, 41 ký tự bị từ chối",
+      "check": "Tên tối đa 40 ký tự, 41 ký tự bị từ chối",
+      "auto_ref": "com.demo.voucher.ProfileRulesTest.name_limitIsForty",
+      "manual_status": null,
+      "manual_note": null,
+      "needs_retest": false
+    },
+    {
       "id": "AND-210-SM-01",
       "type": "AUTO_SMOKE",
       "priority": "P0",
