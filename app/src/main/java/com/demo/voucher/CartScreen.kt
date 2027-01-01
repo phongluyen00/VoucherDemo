@@ -27,6 +27,7 @@ fun CartScreen(lines: List<ShopLine>, onChange: (List<ShopLine>) -> Unit, onBack
         TextButton(onClick = onBack) { Text("Quay lại") }
         Text("Giỏ hàng", style = MaterialTheme.typography.headlineSmall)
         if (lines.isEmpty()) Text("Giỏ hàng trống")
+        else Text("Có ${lines.size} loại sản phẩm", modifier = Modifier.testTag("cartKinds"))
         lines.forEach { line ->
             Text("${line.name}: ${line.price} VNĐ x ${line.quantity}")
             Row {
