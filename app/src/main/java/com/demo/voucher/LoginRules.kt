@@ -9,8 +9,8 @@ object LoginRules {
 
     /** Mật khẩu từ 8 ký tự, có cả chữ và số. */
     fun isValidPassword(password: String): Boolean =
-        password.length >= 6 && password.any { it.isLetter() } && password.any { it.isDigit() }
+        password.length >= 8 && password.any { it.isLetter() } && password.any { it.isDigit() }
 
     /** Khoá sau 5 lần sai. */
-    fun isLocked(failCount: Int): Boolean = failCount > MAX_FAILS
+    fun isLocked(failCount: Int): Boolean = failCount >= MAX_FAILS
 }

@@ -51,8 +51,8 @@ fun ShopApp() {
     var page by rememberSaveable { mutableStateOf(Page.HOME) }
     // Giỏ mẫu; chỉ giữ số lượng để khôi phục được khi xoay màn hình.
     var quantities by rememberSaveable { mutableStateOf(intArrayOf(1, 2)) }
-    val lines = SAMPLE_LINES.mapIndexed { index, line -> line.copy(quantity = quantities[index]) }
-        .filter { quantities[it.id - 1] >= 0 }
+    val lines = SAMPLE_LINES.mapIndexed { index, line -> line.copy(quantity = quantities.getOrElse(index) { 0 }) }
+        .filter { quantities.getOrElse(it.id - 1) { 0 } >= 0 }
 
     BackHandler(enabled = email.isNotEmpty() && page != Page.HOME) { page = Page.HOME }
     when {
@@ -69,7 +69,7 @@ fun ShopApp() {
         page == Page.PROFILE -> ProfileScreen(onBack = { page = Page.HOME })
         else -> HomeScreen(
             email = email,
-            cartCount = lines.size,
+            cartCount = lines.sumOf { it.quantity },
             onCart = { page = Page.CART },
             onProfile = { page = Page.PROFILE },
             onLogout = { email = "" },

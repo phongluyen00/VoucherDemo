@@ -7,7 +7,7 @@ object ShopCart {
 
     /** Đổi số lượng, luôn trong khoảng 1 đến 10. */
     fun changeQuantity(lines: List<ShopLine>, id: Int, delta: Int): List<ShopLine> =
-        lines.map { if (it.id == id) it.copy(quantity = (it.quantity + delta).coerceIn(0, MAX_QUANTITY)) else it }
+        lines.map { if (it.id == id) it.copy(quantity = (it.quantity + delta).coerceIn(1, MAX_QUANTITY)) else it }
 
     fun remove(lines: List<ShopLine>, id: Int): List<ShopLine> = lines.filterNot { it.id == id }
 

@@ -45,6 +45,7 @@ fun ProfileScreen(onBack: () -> Unit) {
             onValueChange = { birthYear = it; message = "" },
             label = { Text("Năm sinh") },
             singleLine = true,
+            keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = androidx.compose.ui.text.input.KeyboardType.Number),
             modifier = Modifier.fillMaxWidth().testTag("yearInput"),
         )
         Button(

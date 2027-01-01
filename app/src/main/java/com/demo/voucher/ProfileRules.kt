@@ -8,7 +8,7 @@ object ProfileRules {
 
     /** Đủ 13 tuổi. Năm sinh bỏ trống hoặc không phải số thì không hợp lệ. */
     fun isValidBirthYear(text: String, currentYear: Int): Boolean {
-        val year = text.trim().toInt()
+        val year = text.trim().toIntOrNull() ?: return false
         return year >= 1900 && currentYear - year >= MIN_AGE
     }
 }

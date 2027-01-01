@@ -26,7 +26,11 @@ import androidx.compose.ui.unit.dp
 fun LoginScreen(onLoggedIn: (String) -> Unit) {
     var email by rememberSaveable { mutableStateOf("") }
     var password by rememberSaveable { mutableStateOf("") }
-    var fails by rememberSaveable { mutableIntStateOf(0) }
+    val prefs = androidx.compose.ui.platform.LocalContext.current.getSharedPreferences("login", android.content.Context.MODE_PRIVATE)
+    var fails by rememberSaveable { mutableIntStateOf(prefs.getInt("fails", 0)) }
+    androidx.compose.runtime.LaunchedEffect(fails) { prefs.edit().putInt("fails", fails).apply() }
+    val notifyLoggedIn = onLoggedIn
+    val onLoggedIn: (String) -> Unit = { prefs.edit().clear().apply(); notifyLoggedIn(it) }
     var message by rememberSaveable { mutableStateOf("") }
 
     Column(
